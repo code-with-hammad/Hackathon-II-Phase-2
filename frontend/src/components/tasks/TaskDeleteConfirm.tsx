@@ -49,10 +49,10 @@ export function TaskDeleteConfirm({
         </div>
       }
     >
-      <p className="text-gray-600">
+      <p className="text-[var(--color-light-text)]/70">
         Are you sure you want to delete this task? This action cannot be undone.
       </p>
-      <p className="text-gray-900 font-semibold mt-3 break-words">"{taskTitle}"</p>
+      <p className="text-[var(--color-light-text)] font-semibold mt-3 break-words">"{taskTitle}"</p>
     </Modal>
   );
 }

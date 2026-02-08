@@ -1,11 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  swcMinify: true,
-  typescript: {
-    tsconfigPath: './tsconfig.json',
-    strict: true,
-  },
   images: {
     formats: ['image/webp', 'image/avif'],
     remotePatterns: [

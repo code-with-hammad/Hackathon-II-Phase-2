@@ -1,8 +1,11 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { Button } from '@/components/common/Button';
-import { useState } from 'react';
+import { NeonButton } from '@/components/common/NeonButton';
+import { GlassContainer } from '@/components/common/GlassContainer';
+import { ThemeToggle } from '@/components/common/ThemeToggle';
+import { useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
 
 export function Header() {
   const router = useRouter();
@@ -10,7 +13,7 @@ export function Header() {
   const [userEmail, setUserEmail] = useState<string>('');
 
   // Get user email from localStorage on mount
-  React.useEffect(() => {
+  useEffect(() => {
     const userStr = typeof window !== 'undefined' ? localStorage.getItem('auth_user') : null;
     if (userStr) {
       try {
@@ -35,28 +38,38 @@ export function Header() {
   };
 
   return (
-    <header className="bg-white border-b border-gray-200 shadow-sm">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-        <div className="flex items-center justify-between">
+    <motion.header
+      initial={{ y: -100 }}
+      animate={{ y: 0 }}
+      transition={{ duration: 0.5 }}
+      className="sticky top-0 z-40 bg-[var(--color-dark-bg)]/80 backdrop-blur-md border-b border-[var(--color-border)]"
+    >
+      <GlassContainer variant="panel" className="py-4 px-6">
+        <div className="max-w-7xl mx-auto flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-bold text-blue-600">Task Manager</h1>
+            <h1 className="text-2xl font-bold bg-gradient-neon bg-clip-text text-transparent">
+              Task Manager
+            </h1>
           </div>
 
           <div className="flex items-center gap-4">
+            <ThemeToggle />
             {userEmail && (
-              <span className="text-sm text-gray-600">
-                Logged in as <span className="font-medium">{userEmail}</span>
+              <span className="text-sm text-[var(--color-light-text)]/70">
+                Logged in as <span className="font-medium text-[var(--color-light-text)]">{userEmail}</span>
               </span>
             )}
-            <Button variant="secondary" loading={isLoggingOut} onClick={handleLogout}>
+            <NeonButton
+              variant="danger"
+              size="sm"
+              isLoading={isLoggingOut}
+              onClick={handleLogout}
+            >
               Logout
-            </Button>
+            </NeonButton>
           </div>
         </div>
-      </div>
-    </header>
+      </GlassContainer>
+    </motion.header>
   );
 }
-
-// Add React import at module level
-import React from 'react';

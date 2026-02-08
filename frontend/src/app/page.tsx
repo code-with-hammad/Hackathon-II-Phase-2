@@ -7,21 +7,15 @@ export default function RootPage() {
   const router = useRouter();
 
   useEffect(() => {
-    // Check if user is authenticated
-    const token = typeof window !== 'undefined' ? localStorage.getItem('auth_token') : null;
-
-    if (token) {
-      router.push('/tasks');
-    } else {
-      router.push('/login');
-    }
+    // Redirect to login page instead of trying to set up mock auth
+    router.push('/login');
   }, [router]);
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-gray-50">
+    <div className="flex items-center justify-center min-h-screen bg-[var(--color-dark-bg)]">
       <div className="text-center">
-        <h1 className="text-2xl font-bold text-gray-900 mb-2">Task Management</h1>
-        <p className="text-gray-600">Redirecting...</p>
+        <h1 className="text-2xl font-bold text-[var(--color-light-text)] mb-2">Task Management</h1>
+        <p className="text-[var(--color-light-text)]/70">Redirecting to login...</p>
       </div>
     </div>
   );

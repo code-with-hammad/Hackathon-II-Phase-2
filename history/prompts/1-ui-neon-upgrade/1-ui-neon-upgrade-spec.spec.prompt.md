@@ -1,0 +1,50 @@
+---
+id: 1
+title: ui-neon-upgrade-spec
+stage: spec
+date_iso: 2026-01-16
+surface: agent
+model: claude-haiku-4-5-20251001
+feature: ui-neon-upgrade
+branch: 1-ui-neon-upgrade
+user: Dell 3470
+command: /sp.specify "Bhai 👍 samajh gaya.\nTum **UI upgrade (professional + animated + neon dashboard)** ke liye **SP.SPECIFY prompt** chahte ho — **frontend-only**, Claude CLI ready, **copy-paste TXT format**.\n\nNeeche **FINAL SP.SPECIFY PROMPT (UI UPGRADE)** de raha hoon.\n\n---\n\nSP.SPECIFY: Professional UI & Animation Upgrade for Todo Web Application\n\nYou are Claude Code. Generate complete frontend UI upgrade specifications for the existing Phase II Todo Full-Stack Web Application.\n\nThis task is a **UI/UX upgrade only**. Backend APIs, authentication flow, and data models already exist and MUST NOT be changed.\n\nFollow constitution.md v2.0, existing frontend architecture, monorepo structure, and agentic workflow strictly.\n\nNO manual coding allowed. Output must be Spec-Kit Plus compatible and fully actionable by the frontend engineer agent.\n\n---\n\nOBJECTIVE\n\nUpgrade the Todo App UI to a **highly professional, modern, animated, and dashboard-style interface** suitable for hackathon judges and real-world SaaS quality.\n\nFocus on:\n\n* Visual polish\n* Animations\n* Neon / modern dashboard aesthetics\n* Excellent UX for login and task management\n\n---\n\nTECH STACK (STRICT)\n\n* Next.js 16+ (App Router)\n* TypeScript\n* Tailwind CSS\n* Existing component & API structure\n* Optional animation libraries (specify but do not implement):\n\n  * CSS transitions\n  * Framer Motion (preferred)\n\n---\n\nSCOPE OF UI UPGRADE\n\n1. Login Page UI Upgrade\n2. Signup Page UI Upgrade\n3. Todo Dashboard UI (Primary Focus)\n4. Task Cards & Lists Visual Redesign\n5. Navigation & Layout Enhancements\n6. Global Animations & Transitions\n7. Feedback Animations (loading, success, error)\n\n---\n\nDESIGN DIRECTION (MANDATORY)\n\n* Dark / Neon dashboard theme\n* Glassmorphism / soft shadows\n* Gradient accents\n* Smooth hover, focus, and page-transition animations\n* Professional SaaS-style layout\n* Clean typography and spacing\n* Subtle motion, no clutter\n\n---\n\nPAGES TO SPECIFY (UI ONLY)\n\n/login\n/signup\n/tasks (main dashboard)\n/tasks/create\n/tasks/[id]/edit\n\n---\n\nCOMPONENTS TO UPGRADE / DEFINE\n\n* DashboardLayout\n* Sidebar / Topbar Navigation\n* TaskCard (animated)\n* TaskList (grid & list view)\n* TaskForm\n* AuthForm\n* Buttons (primary, secondary, danger)\n* Modals\n* Toast / Notification system\n* Loading & Skeleton components\n\n---\n\nREQUIRED SPEC SECTIONS (FOR EACH PAGE / COMPONENT)\n\n1. Component/Page Name\n2. Purpose\n3. Visual Design Description\n4. Layout Structure\n5. Animations & Transitions\n6. Props / State / Hooks\n7. API Interaction (reference only)\n8. Accessibility Considerations\n9. Responsive Behavior\n10. Error & Feedback UX\n11. Dependencies\n12. Acceptance Criteria\n\n---\n\nANIMATION REQUIREMENTS\n\n* Page transitions (fade / slide)\n* Button hover & press animations\n* Card hover glow / lift effects\n* Task completion animation\n* Loading skeletons\n* Modal open/close animations\n\nAnimations must be:\n\n* Smooth\n* Consistent\n* Performance-safe\n* Professional (no gimmicks)\n\n---\n\nRESPONSIVE DESIGN RULES\n\n* Mobile: stacked layout, bottom actions\n* Tablet: grid dashboard\n* Desktop: full dashboard with sidebar\n* Animations must work on all breakpoints\n\n---\n\nCONSTRAINTS\n\n* Do NOT modify backend or API contracts\n* Do NOT introduce breaking changes\n* Maintain existing authentication flow\n* Specs only (no implementation)\n* Must be ready for immediate execution by frontend agent\n\n---\n\nDELIVERABLES\n\nGenerate Spec-Kit Plus compatible UI upgrade specs under:\n\n/specs/ui/\n\nSpecs must clearly define how to transform the existing UI into a professional, animated, neon-style dashboard application.\n\n---\n\nSUCCESS CRITERIA\n\n* UI looks production-ready and premium\n* Login & dashboard feel modern and smooth\n* Animations enhance UX without distraction\n* Fully responsive\n* Hackathon-grade visual impact\n* Frontend engineer agent can implement without ambiguity\n\n\n\n---"
+labels: ["ui", "upgrade", "specification", "frontend"]
+spec: "specs/1-ui-neon-upgrade/spec.md"
+ticket: null
+adr: null
+pr: null
+files_yaml: |
+  - specs/1-ui-neon-upgrade/spec.md
+  - specs/1-ui-neon-upgrade/checklists/requirements.md
+tests_yaml: |
+  - specs/1-ui-neon-upgrade/spec.md
+prompt_text: "Bhai 👍 samajh gaya.\nTum **UI upgrade (professional + animated + neon dashboard)** ke liye **SP.SPECIFY prompt** chahte ho — **frontend-only**, Claude CLI ready, **copy-paste TXT format**.\n\nNeeche **FINAL SP.SPECIFY PROMPT (UI UPGRADE)** de raha hoon.\n\n---\n\nSP.SPECIFY: Professional UI & Animation Upgrade for Todo Web Application\n\nYou are Claude Code. Generate complete frontend UI upgrade specifications for the existing Phase II Todo Full-Stack Web Application.\n\nThis task is a **UI/UX upgrade only**. Backend APIs, authentication flow, and data models already exist and MUST NOT be changed.\n\nFollow constitution.md v2.0, existing frontend architecture, monorepo structure, and agentic workflow strictly.\n\nNO manual coding allowed. Output must be Spec-Kit Plus compatible and fully actionable by the frontend engineer agent.\n\n---\n\nOBJECTIVE\n\nUpgrade the Todo App UI to a **highly professional, modern, animated, and dashboard-style interface** suitable for hackathon judges and real-world SaaS quality.\n\nFocus on:\n\n* Visual polish\n* Animations\n* Neon / modern dashboard aesthetics\n* Excellent UX for login and task management\n\n---\n\nTECH STACK (STRICT)\n\n* Next.js 16+ (App Router)\n* TypeScript\n* Tailwind CSS\n* Existing component & API structure\n* Optional animation libraries (specify but do not implement):\n\n  * CSS transitions\n  * Framer Motion (preferred)\n\n---\n\nSCOPE OF UI UPGRADE\n\n1. Login Page UI Upgrade\n2. Signup Page UI Upgrade\n3. Todo Dashboard UI (Primary Focus)\n4. Task Cards & Lists Visual Redesign\n5. Navigation & Layout Enhancements\n6. Global Animations & Transitions\n7. Feedback Animations (loading, success, error)\n\n---\n\nDESIGN DIRECTION (MANDATORY)\n\n* Dark / Neon dashboard theme\n* Glassmorphism / soft shadows\n* Gradient accents\n* Smooth hover, focus, and page-transition animations\n* Professional SaaS-style layout\n* Clean typography and spacing\n* Subtle motion, no clutter\n\n---\n\nPAGES TO SPECIFY (UI ONLY)\n\n/login\n/signup\n/tasks (main dashboard)\n/tasks/create\n/tasks/[id]/edit\n\n---\n\nCOMPONENTS TO UPGRADE / DEFINE\n\n* DashboardLayout\n* Sidebar / Topbar Navigation\n* TaskCard (animated)\n* TaskList (grid & list view)\n* TaskForm\n* AuthForm\n* Buttons (primary, secondary, danger)\n* Modals\n* Toast / Notification system\n* Loading & Skeleton components\n\n---\n\nREQUIRED SPEC SECTIONS (FOR EACH PAGE / COMPONENT)\n\n1. Component/Page Name\n2. Purpose\n3. Visual Design Description\n4. Layout Structure\n5. Animations & Transitions\n6. Props / State / Hooks\n7. API Interaction (reference only)\n8. Accessibility Considerations\n9. Responsive Behavior\n10. Error & Feedback UX\n11. Dependencies\n12. Acceptance Criteria\n\n---\n\nANIMATION REQUIREMENTS\n\n* Page transitions (fade / slide)\n* Button hover & press animations\n* Card hover glow / lift effects\n* Task completion animation\n* Loading skeletons\n* Modal open/close animations\n\nAnimations must be:\n\n* Smooth\n* Consistent\n* Performance-safe\n* Professional (no gimmicks)\n\n---\n\nRESPONSIVE DESIGN RULES\n\n* Mobile: stacked layout, bottom actions\n* Tablet: grid dashboard\n* Desktop: full dashboard with sidebar\n* Animations must work on all breakpoints\n\n---\n\nCONSTRAINTS\n\n* Do NOT modify backend or API contracts\n* Do NOT introduce breaking changes\n* Maintain existing authentication flow\n* Specs only (no implementation)\n* Must be ready for immediate execution by frontend agent\n\n---\n\nDELIVERABLES\n\nGenerate Spec-Kit Plus compatible UI upgrade specs under:\n\n/specs/ui/\n\nSpecs must clearly define how to transform the existing UI into a professional, animated, neon-style dashboard application.\n\n---\n\nSUCCESS CRITERIA\n\n* UI looks production-ready and premium\n* Login & dashboard feel modern and smooth\n* Animations enhance UX without distraction\n* Fully responsive\n* Hackathon-grade visual impact\n* Frontend engineer agent can implement without ambiguity\n\n\n\n---"
+response_text: "Created comprehensive specification for the UI upgrade with dark/neon theme, animations, and responsive design requirements. The spec includes user scenarios, functional requirements, and success criteria for the frontend-only upgrade."
+outcome: "SUCCESS: Specification created for UI neon upgrade feature"
+evaluation: "The specification successfully captures all requirements for the UI upgrade including visual design, animations, responsive behavior, and user experience enhancements. All acceptance criteria were validated and the spec is ready for the planning phase."
+---
+
+# PHR: Professional UI & Animation Upgrade for Todo Web Application
+
+## Summary
+
+Created comprehensive specification for the UI upgrade with dark/neon theme, animations, and responsive design requirements. The spec includes user scenarios, functional requirements, and success criteria for the frontend-only upgrade.
+
+## Details
+
+- **Stage**: spec
+- **Date**: 2026-01-16
+- **Feature**: ui-neon-upgrade
+- **Branch**: 1-ui-neon-upgrade
+- **Files Created**:
+  - specs/1-ui-neon-upgrade/spec.md
+  - specs/1-ui-neon-upgrade/checklists/requirements.md
+
+## Outcome
+
+SUCCESS: Specification created for UI neon upgrade feature
+
+## Evaluation
+
+The specification successfully captures all requirements for the UI upgrade including visual design, animations, responsive behavior, and user experience enhancements. All acceptance criteria were validated and the spec is ready for the planning phase.

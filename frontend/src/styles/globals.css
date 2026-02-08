@@ -1,6 +1,37 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@import "@fontsource/inter/latin.css";
+
+/* Custom CSS variables for professional neon theme */
+:root {
+  /* Dark theme colors - Rich, deep professional dark theme */
+  --color-neon-primary: #0ea5e9;  /* Sky blue */
+  --color-neon-secondary: #8b5cf6; /* Violet */
+  --color-neon-accent: #6366f1;   /* Indigo */
+  --color-dark-bg: #0a0a14;       /* Deep navy-black */
+  --color-dark-surface: #121220;  /* Rich dark blue-gray */
+  --color-dark-card: #1a1a2a;     /* Deep blue-black */
+  --color-light-text: #f0f0ff;    /* Soft white-blue */
+  --color-border: #2a2a40;        /* Deep indigo border */
+  --glass-color: rgba(80, 80, 150, 0.4); /* Rich indigo-blue glass */
+
+  /* Light theme colors - Following specification requirements */
+  --color-light-bg: #f8fafc;      /* Off-white background */
+  --color-light-surface: #ffffff; /* White surface */
+  --color-light-card: #f1f5f9;    /* Light gray-blue card background */
+  --color-dark-text: #1e293b;     /* Dark gray text */
+  --color-light-border: #cbd5e1;  /* Light gray border */
+  --glass-color-light: rgba(255, 255, 255, 0.7); /* Light glassmorphism effect */
+
+  /* Theme-independent colors */
+  --color-indigo-primary: #6366f1;   /* Primary indigo with soft gradient */
+  --color-indigo-light: #818cf8;     /* Light indigo for dark theme */
+  --color-success: #0d9488;          /* Teal-600 for light, adjusted for contrast */
+  --color-success-light: #14b8a6;    /* Teal-500 for dark, adjusted for contrast */
+  --color-error: #e11d48;            /* Rose-500 adjusted for light theme contrast */
+  --color-error-light: #f43f5e;      /* Rose-400 adjusted for dark theme contrast */
+  --color-accent: #059669;           /* Emerald with theme-appropriate variants */
+  --color-accent-light: #10b981;     /* Emerald-500 for dark theme */
+}
 
 @layer base {
   html {
@@ -8,32 +39,265 @@
   }
 
   body {
-    @apply bg-white text-gray-900 antialiased;
+    @apply bg-[var(--color-dark-bg)] text-[var(--color-light-text)] antialiased;
+  }
+
+  /* Light theme overrides */
+  body[data-theme="light"] {
+    @apply bg-[var(--color-light-bg)] text-[var(--color-dark-text)];
   }
 
   button {
-    @apply transition-colors duration-200;
+    @apply transition-all duration-200 ease-in-out;
+  }
+}
+
+/* Additional component classes for flagship UI */
+@layer components {
+  /* Glassmorphism panel */
+  .panel-glass {
+    @apply bg-[var(--glass-color)] backdrop-blur-lg rounded-2xl border border-[var(--color-border)]/40 p-6 shadow-[0_4px_16px_0_rgba(80,80,150,0.2)];
+  }
+
+  /* Light theme glass panel */
+  body[data-theme="light"] .panel-glass {
+    @apply bg-[var(--glass-color-light)] border-[var(--color-light-border)]/50 shadow-[0_4px_16px_0_rgba(200,200,220,0.2)];
+  }
+
+  /* Gradient backgrounds */
+  .bg-gradient-neon {
+    @apply bg-gradient-to-r from-[var(--color-neon-primary)] to-[var(--color-neon-secondary)] bg-clip-text text-transparent;
+  }
+
+  /* Light theme gradient */
+  body[data-theme="light"] .bg-gradient-neon {
+    @apply bg-gradient-to-r from-[var(--color-indigo-primary)] to-[var(--color-neon-secondary)] bg-clip-text text-transparent;
+  }
+
+  /* Shadow glass class */
+  .shadow-glass {
+    @apply shadow-[0_8px_32px_0_rgba(80,80,150,0.4)];
+  }
+
+  /* Light theme glass shadow */
+  body[data-theme="light"] .shadow-glass {
+    @apply shadow-[0_8px_32px_0_rgba(200,200,220,0.3)];
   }
 }
 
 @layer components {
+  /* Base button styles with neon theme */
   .btn-primary {
-    @apply px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed;
+    @apply px-4 py-2 bg-[var(--color-neon-primary)] text-[var(--color-light-text)] rounded-lg hover:bg-[#0c8bc9] disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 shadow-[0_0_20px_rgba(14,165,233,0.5)] hover:shadow-[0_0_30px_rgba(14,165,233,0.7)];
+  }
+
+  /* Light theme button variants */
+  body[data-theme="light"] .btn-primary {
+    @apply bg-[var(--color-indigo-primary)] text-[var(--color-light-text)] shadow-[0_0_20px_rgba(99,102,241,0.5)] hover:shadow-[0_0_30px_rgba(99,102,241,0.7)];
   }
 
   .btn-secondary {
-    @apply px-4 py-2 bg-gray-200 text-gray-900 rounded-lg hover:bg-gray-300 disabled:opacity-50 disabled:cursor-not-allowed;
+    @apply px-4 py-2 bg-[var(--color-dark-surface)] text-[var(--color-light-text)] rounded-lg border border-[var(--color-border)] hover:bg-[var(--color-dark-card)] disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200;
   }
 
+  /* Light theme secondary button */
+  body[data-theme="light"] .btn-secondary {
+    @apply bg-[var(--color-light-surface)] text-[var(--color-dark-text)] border-[var(--color-light-border)] hover:bg-[var(--color-light-card)];
+  }
+
+  .btn-danger {
+    @apply px-4 py-2 bg-[#ef4444] text-[var(--color-light-text)] rounded-lg hover:bg-[#d73d3d] disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 shadow-[0_0_15px_rgba(168,85,247,0.5)] hover:shadow-[0_0_30px_rgba(239,68,68,0.7)];
+  }
+
+  /* Light theme danger button */
+  body[data-theme="light"] .btn-danger {
+    @apply bg-[var(--color-error)] text-[var(--color-light-text)];
+  }
+
+  /* Input styles with neon theme */
   .input-base {
-    @apply w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500;
+    @apply w-full px-3 py-2 bg-[var(--color-dark-surface)] text-[var(--color-light-text)] border border-[var(--color-border)] rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--color-neon-primary)] focus:border-[var(--color-neon-primary)] transition-all duration-200;
+  }
+
+  /* Light theme input */
+  body[data-theme="light"] .input-base {
+    @apply bg-[var(--color-light-surface)] text-[var(--color-dark-text)] border-[var(--color-light-border)] focus:ring-[var(--color-indigo-primary)] focus:border-[var(--color-indigo-primary)];
+  }
+
+  .input-neon {
+    @apply w-full px-3 py-2 bg-[var(--color-dark-surface)] text-[var(--color-light-text)] border border-[var(--color-border)] rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--color-neon-primary)] focus:border-[var(--color-neon-primary)] transition-all duration-200 shadow-[0_0_10px_rgba(14,165,233,0.2)] focus:shadow-[0_0_20px_rgba(14,165,233,0.5)];
+  }
+
+  /* Light theme neon input */
+  body[data-theme="light"] .input-neon {
+    @apply bg-[var(--color-light-surface)] text-[var(--color-dark-text)] border-[var(--color-light-border)] focus:ring-[var(--color-indigo-primary)] focus:border-[var(--color-indigo-primary)] shadow-[0_0_10px_rgba(99,102,241,0.2)] focus:shadow-[0_0_20px_rgba(99,102,241,0.5)];
   }
 
   .form-error {
-    @apply text-sm text-red-600 mt-1;
+    @apply text-sm text-[#ef4444] mt-1;
   }
 
+  /* Light theme error text */
+  body[data-theme="light"] .form-error {
+    @apply text-[var(--color-error)];
+  }
+
+  /* Loading spinner with neon theme */
   .loading-spinner {
-    @apply animate-spin h-4 w-4 border-2 border-blue-500 border-t-transparent rounded-full;
+    @apply animate-spin h-4 w-4 border-2 border-[var(--color-neon-primary)] border-t-transparent rounded-full;
+  }
+
+  /* Light theme spinner */
+  body[data-theme="light"] .loading-spinner {
+    @apply border-[var(--color-indigo-primary)];
+  }
+
+  /* Glassmorphism card */
+  .card-glass {
+    @apply bg-[var(--glass-color)] backdrop-blur-md rounded-xl border border-[var(--color-border)]/30 p-6 shadow-[0_8px_32px_0_rgba(80,80,150,0.4)];
+  }
+
+  /* Light theme glass card */
+  body[data-theme="light"] .card-glass {
+    @apply bg-[var(--glass-color-light)] border-[var(--color-light-border)]/40 shadow-[0_8px_32px_0_rgba(200,200,220,0.3)];
+  }
+
+  .card-glass-hover {
+    @apply bg-[var(--glass-color)] backdrop-blur-md rounded-xl border border-[var(--color-border)]/30 p-6 shadow-[0_8px_32px_0_rgba(80,80,150,0.4)] transition-all duration-300 hover:shadow-[0_12px_48px_0_rgba(80,80,150,0.5)] hover:border-[var(--color-border)]/50;
+  }
+
+  /* Light theme glass card hover */
+  body[data-theme="light"] .card-glass-hover {
+    @apply bg-[var(--glass-color-light)] border-[var(--color-light-border)]/40 shadow-[0_8px_32px_0_rgba(200,200,220,0.3)] hover:shadow-[0_12px_48px_0_rgba(200,200,220,0.4)] hover:border-[var(--color-light-border)]/60;
+  }
+
+  /* Neon glow effects */
+  .neon-glow {
+    @apply shadow-[0_0_20px_rgba(14,165,233,0.5)]; /* Sky blue glow */
+  }
+
+  /* Light theme neon glow */
+  body[data-theme="light"] .neon-glow {
+    @apply shadow-[0_0_20px_rgba(99,102,241,0.5)]; /* Indigo glow */
+  }
+
+  .neon-glow-hover {
+    @apply transition-shadow duration-300 hover:shadow-[0_0_30px_rgba(14,165,233,0.7)]; /* Sky blue glow */
+  }
+
+  /* Light theme neon glow hover */
+  body[data-theme="light"] .neon-glow-hover {
+    @apply transition-shadow duration-300 hover:shadow-[0_0_30px_rgba(99,102,241,0.7)]; /* Indigo glow */
+  }
+}
+
+/* Animation keyframes */
+@keyframes glow-pulse {
+  0% {
+    box-shadow: 0 0 10px rgba(14, 165, 233, 0.5);
+  }
+  100% {
+    box-shadow: 0 0 20px rgba(14, 165, 233, 0.8), 0 0 30px rgba(14, 165, 233, 0.4);
+  }
+}
+
+@keyframes lift {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes lift-hover {
+  0% {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+  100% {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-down {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .animate-pulse {
+    animation: none;
+  }
+
+  .animate-shimmer {
+    animation: none;
   }
 }

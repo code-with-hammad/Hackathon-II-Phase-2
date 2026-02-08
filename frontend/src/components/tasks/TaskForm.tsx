@@ -4,8 +4,11 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { taskSchema, type TaskFormData } from '@/lib/validation';
 import { Task } from '@/types';
-import { Button } from '@/components/common/Button';
-import { Input } from '@/components/common/Input';
+import { NeonButton } from '@/components/common/NeonButton';
+import { NeonInput } from '@/components/common/NeonInput';
+import { GlassContainer } from '@/components/common/GlassContainer';
+import { motion } from 'framer-motion';
+import clsx from 'clsx';
 
 interface TaskFormProps {
   mode: 'create' | 'edit';
@@ -14,6 +17,7 @@ interface TaskFormProps {
   onCancel: () => void;
   isSubmitting?: boolean;
   error?: string;
+  className?: string;
 }
 
 export function TaskForm({
@@ -23,6 +27,7 @@ export function TaskForm({
   onCancel,
   isSubmitting = false,
   error,
+  className
 }: TaskFormProps) {
   const {
     register,
@@ -44,68 +49,73 @@ export function TaskForm({
   const submitLabel = isEdit ? (isSubmitting ? 'Saving...' : 'Save Changes') : isSubmitting ? 'Creating...' : 'Create Task';
 
   return (
-    <form onSubmit={handleSubmit(handleFormSubmit)} className="space-y-4">
-      {error && (
-        <div className="p-4 bg-red-50 border border-red-200 text-red-700 rounded-lg">
-          {error}
-        </div>
-      )}
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -20 }}
+      transition={{ duration: 0.3 }}
+      className={clsx(className)}
+    >
+      <GlassContainer variant="panel" className="p-6">
+        <form onSubmit={handleSubmit(handleFormSubmit)} className="space-y-6">
+          {error && (
+            <div className="p-3 bg-[#ef4444]/10 border border-[#ef4444] text-[#ef4444] rounded-lg">
+              {error}
+            </div>
+          )}
 
-      <div>
-        <label htmlFor="title" className="block text-sm font-medium text-gray-700 mb-1">
-          Task Title
-        </label>
-        <Input
-          id="title"
-          type="text"
-          placeholder="Enter task title"
-          error={errors.title?.message}
-          {...register('title')}
-        />
-      </div>
+          <div>
+            <NeonInput
+              label="Task Title"
+              placeholder="Enter task title"
+              error={errors.title?.message}
+              fullWidth
+              {...register('title')}
+            />
+          </div>
 
-      <div>
-        <label htmlFor="description" className="block text-sm font-medium text-gray-700 mb-1">
-          Description
-        </label>
-        <textarea
-          id="description"
-          rows={4}
-          placeholder="Enter task description (optional)"
-          className={`
-            w-full px-3 py-2 border rounded-lg
-            bg-white text-gray-900 placeholder-gray-400
-            border-gray-300 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500
-            transition-colors duration-200
-            disabled:bg-gray-100 disabled:text-gray-500 disabled:cursor-not-allowed
-            ${errors.description?.message ? 'border-red-500' : ''}
-          `}
-          {...register('description')}
-          disabled={isSubmitting}
-        />
-        {errors.description && (
-          <p className="text-sm text-red-600 mt-1">{errors.description.message}</p>
-        )}
-      </div>
+          <div>
+            <label htmlFor="description" className="block text-sm font-medium text-[var(--color-light-text)] mb-2">
+              Description
+            </label>
+            <textarea
+              id="description"
+              rows={4}
+              placeholder="Enter task description (optional)"
+              className={`
+                w-full px-3 py-2 bg-[var(--color-dark-card)] text-[var(--color-light-text)] border border-[var(--color-border)] rounded-lg
+                focus:outline-none focus:ring-2 focus:ring-[var(--color-neon-primary)] focus:border-[var(--color-neon-primary)]
+                transition-all duration-200 resize-vertical
+                ${errors.description?.message ? 'border-[#ef4444]' : ''}
+              `}
+              {...register('description')}
+              disabled={isSubmitting}
+            />
+            {errors.description && (
+              <p className="text-xs text-[#ef4444] mt-1">{errors.description.message}</p>
+            )}
+          </div>
 
-      <div className="flex gap-3 justify-end pt-4">
-        <Button
-          type="button"
-          variant="secondary"
-          onClick={onCancel}
-          disabled={isSubmitting}
-        >
-          Cancel
-        </Button>
-        <Button
-          type="submit"
-          variant="primary"
-          loading={isSubmitting}
-          disabled={isSubmitting}
-        >
-          {submitLabel}
-        </Button>
-      </div>
-    </form>
+          <div className="flex gap-3 justify-end pt-4">
+            <NeonButton
+              type="button"
+              variant="secondary"
+              onClick={onCancel}
+              disabled={isSubmitting}
+            >
+              Cancel
+            </NeonButton>
+            <NeonButton
+              type="submit"
+              variant="primary"
+              isLoading={isSubmitting}
+              disabled={isSubmitting}
+            >
+              {submitLabel}
+            </NeonButton>
+          </div>
+        </form>
+      </GlassContainer>
+    </motion.div>
   );
 }

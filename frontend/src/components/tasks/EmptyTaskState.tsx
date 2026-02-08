@@ -8,9 +8,9 @@ interface EmptyTaskStateProps {
 
 export function EmptyTaskState({ onCreateTask }: EmptyTaskStateProps) {
   return (
-    <div className="flex flex-col items-center justify-center py-16 bg-gray-50 rounded-lg">
+    <div className="flex flex-col items-center justify-center py-16 card-glass rounded-xl">
       <svg
-        className="h-16 w-16 text-gray-400 mb-4"
+        className="h-16 w-16 text-text-secondary mb-4"
         fill="none"
         stroke="currentColor"
         viewBox="0 0 24 24"
@@ -23,8 +23,8 @@ export function EmptyTaskState({ onCreateTask }: EmptyTaskStateProps) {
         />
       </svg>
 
-      <h3 className="text-lg font-semibold text-gray-900 mb-2">No tasks yet</h3>
-      <p className="text-gray-600 text-center mb-6 max-w-sm">
+      <h3 className="text-lg font-semibold text-text-primary mb-2">No tasks yet</h3>
+      <p className="text-text-secondary text-center mb-6 max-w-sm">
         Create your first task to get started managing your work efficiently.
       </p>
 

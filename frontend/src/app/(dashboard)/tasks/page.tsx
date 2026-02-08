@@ -6,22 +6,34 @@ import { useToast } from '@/components/common/Toast';
 import { TaskList } from '@/components/tasks/TaskList';
 import { TaskForm } from '@/components/tasks/TaskForm';
 import { TaskDeleteConfirm } from '@/components/tasks/TaskDeleteConfirm';
-import { Modal } from '@/components/common/Modal';
-import { ErrorAlert } from '@/components/common/ErrorAlert';
+import { GlassContainer } from '@/components/common/GlassContainer';
+import { NeonButton } from '@/components/common/NeonButton';
+import { motion } from 'framer-motion';
 import { Task } from '@/types';
 import type { TaskFormData } from '@/lib/validation';
 
 export default function TasksPage() {
   const [userId, setUserId] = useState<string | null>(null);
-  const { tasks, isLoading, error, fetchTasks, createTask, updateTask, deleteTask, toggleComplete, isSaving } = useTasks();
-  const { addToast } = useToast();
+  const {
+    tasks,
+    isLoading,
+    error,
+    fetchTasks,
+    createTask,
+    updateTask,
+    deleteTask,
+    toggleComplete,
+    isSaving,
+  } = useTasks();
+  const toastContext = useToast();
+  const { addToast } = toastContext;
 
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
   const [editingTask, setEditingTask] = useState<Task | null>(null);
   const [deletingTask, setDeletingTask] = useState<Task | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
-  const [togglingTaskId, setTogglingTaskId] = useState<string | null>(null);
-  const [deletingTaskId, setDeletingTaskId] = useState<string | null>(null);
+  const [togglingTaskId, setTogglingTaskId] = useState<string | undefined>();
+  const [deletingTaskId, setDeletingTaskId] = useState<string | undefined>();
 
   useEffect(() => {
     const userStr = typeof window !== 'undefined' ? localStorage.getItem('auth_user') : null;
@@ -85,7 +97,7 @@ export default function TasksPage() {
       const message = err instanceof Error ? err.message : 'Failed to delete task';
       addToast(message, 'error');
     } finally {
-      setDeletingTaskId(null);
+      setDeletingTaskId(undefined);
     }
   };
 
@@ -99,77 +111,119 @@ export default function TasksPage() {
       const message = err instanceof Error ? err.message : 'Failed to update task';
       addToast(message, 'error');
     } finally {
-      setTogglingTaskId(null);
+      setTogglingTaskId(undefined);
     }
   };
 
   return (
-    <div className="space-y-6">
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.5 }}
+      className="space-y-6"
+    >
       {error && (
-        <ErrorAlert
-          message={error}
-          onDismiss={() => fetchTasks(userId!)}
-        />
+        <GlassContainer className="p-4 bg-[#ef4444]/10 border border-[#ef4444] text-[#ef4444] rounded-lg">
+          <div className="flex items-center justify-between">
+            <span>{error}</span>
+            <NeonButton
+              variant="ghost"
+              size="sm"
+              onClick={() => fetchTasks(userId!)}
+            >
+              Retry
+            </NeonButton>
+          </div>
+        </GlassContainer>
       )}
 
       <TaskList
         tasks={tasks}
         onNewTask={() => setIsCreateModalOpen(true)}
         onEdit={handleEditTask}
-        onDelete={handleDeleteClick}
+        onDelete={(taskId: string) => {
+          const task = tasks.find(t => t.id === taskId);
+          if (task) {
+            handleDeleteClick(task);
+          }
+        }}
         onToggleComplete={handleToggleComplete}
         isTogglingComplete={!!togglingTaskId}
         isDeletingTaskId={deletingTaskId}
         isLoading={isLoading}
       />
 
-      {/* Create Task Modal */}
-      <Modal
-        isOpen={isCreateModalOpen}
-        title="Create New Task"
-        onClose={() => {
-          setIsCreateModalOpen(false);
-          setFormError(null);
-        }}
-        closeOnEscape={!isSaving}
-        closeOnBackdrop={!isSaving}
-      >
-        <TaskForm
-          mode="create"
-          onSubmit={handleCreateTask}
-          onCancel={() => {
+      {/* Create Task Modal Overlay */}
+      {isCreateModalOpen && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+          onClick={() => {
             setIsCreateModalOpen(false);
             setFormError(null);
           }}
-          isSubmitting={isSaving}
-          error={formError}
-        />
-      </Modal>
+        >
+          <motion.div
+            initial={{ scale: 0.9, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            exit={{ scale: 0.9, opacity: 0 }}
+            className="w-full max-w-md"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <GlassContainer variant="dialog" className="p-6">
+              <h2 className="text-xl font-bold text-[var(--color-light-text)] mb-4">Create New Task</h2>
+              <TaskForm
+                mode="create"
+                onSubmit={handleCreateTask}
+                onCancel={() => {
+                  setIsCreateModalOpen(false);
+                  setFormError(null);
+                }}
+                isSubmitting={isSaving}
+                error={formError}
+              />
+            </GlassContainer>
+          </motion.div>
+        </motion.div>
+      )}
 
-      {/* Edit Task Modal */}
+      {/* Edit Task Modal Overlay */}
       {editingTask && (
-        <Modal
-          isOpen={!!editingTask}
-          title="Edit Task"
-          onClose={() => {
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+          onClick={() => {
             setEditingTask(null);
             setFormError(null);
           }}
-          closeOnEscape={!isSaving}
-          closeOnBackdrop={!isSaving}
         >
-          <TaskForm
-            mode="edit"
-            task={editingTask}
-            onSubmit={handleSaveEdit}
-            onCancel={() => {
-              setEditingTask(null);
-              setFormError(null);
-            }}
-            isSubmitting={isSaving}
-            error={formError}
-          />
-        </Modal>
+          <motion.div
+            initial={{ scale: 0.9, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            exit={{ scale: 0.9, opacity: 0 }}
+            className="w-full max-w-md"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <GlassContainer variant="dialog" className="p-6">
+              <h2 className="text-xl font-bold text-text-primary mb-4">Edit Task</h2>
+              <TaskForm
+                mode="edit"
+                task={editingTask}
+                onSubmit={handleSaveEdit}
+                onCancel={() => {
+                  setEditingTask(null);
+                  setFormError(null);
+                }}
+                isSubmitting={isSaving}
+                error={formError}
+              />
+            </GlassContainer>
+          </motion.div>
+        </motion.div>
       )}
 
       {/* Delete Confirmation Modal */}
@@ -180,6 +234,6 @@ export default function TasksPage() {
         onCancel={() => setDeletingTask(null)}
         isDeleting={!!deletingTaskId}
       />
-    </div>
+    </motion.div>
   );
 }

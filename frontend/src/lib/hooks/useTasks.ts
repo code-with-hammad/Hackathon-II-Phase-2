@@ -14,11 +14,13 @@ export const useTasks = () => {
     setError(null);
 
     try {
-      const response = await taskApi.getTasks(userId);
+      // Convert string userId to number for API call
+      const numericUserId = Number(userId);
+      const response = await taskApi.getTasks(numericUserId);
 
-      // Remove user_id from each task (frontend doesn't need it)
+      // Remove user_id from each task (frontend doesn't need it) and ensure id is string
       const mappedTasks = response.data.map((task: any) => ({
-        id: task.id,
+        id: String(task.id),  // Ensure ID is string for frontend consistency
         title: task.title,
         description: task.description,
         completed: task.completed,
@@ -41,13 +43,15 @@ export const useTasks = () => {
     setError(null);
 
     try {
-      const response = await taskApi.createTask(userId, {
+      // Convert string userId to number for API call
+      const numericUserId = Number(userId);
+      const response = await taskApi.createTask(numericUserId, {
         title: data.title,
         description: data.description || '',
       });
 
       const newTask: Task = {
-        id: response.data.id,
+        id: String(response.data.id),  // Ensure ID is string for frontend consistency
         title: response.data.title,
         description: response.data.description,
         completed: response.data.completed,
@@ -73,13 +77,22 @@ export const useTasks = () => {
       setEditingId(taskId);
 
       try {
-        const response = await taskApi.updateTask(userId, taskId, {
+        // Convert string userId and taskId to number for API call, with safety check
+        const numericUserId = Number(userId);
+        const numericTaskId = Number(taskId);
+
+        // Check if conversion resulted in valid numbers
+        if (isNaN(numericUserId) || isNaN(numericTaskId)) {
+          throw new Error(`Invalid user ID or task ID: userId=${userId}, taskId=${taskId}`);
+        }
+
+        const response = await taskApi.updateTask(numericUserId, numericTaskId, {
           title: data.title,
           description: data.description || '',
         });
 
         const updatedTask: Task = {
-          id: response.data.id,
+          id: String(response.data.id),  // Ensure ID is string for frontend consistency
           title: response.data.title,
           description: response.data.description,
           completed: response.data.completed,
@@ -109,7 +122,16 @@ export const useTasks = () => {
     setEditingId(taskId);
 
     try {
-      await taskApi.deleteTask(userId, taskId);
+      // Convert string userId and taskId to number for API call, with safety check
+      const numericUserId = Number(userId);
+      const numericTaskId = Number(taskId);
+
+      // Check if conversion resulted in valid numbers
+      if (isNaN(numericUserId) || isNaN(numericTaskId)) {
+        throw new Error(`Invalid user ID or task ID: userId=${userId}, taskId=${taskId}`);
+      }
+
+      await taskApi.deleteTask(numericUserId, numericTaskId);
       setTasks((prev) => prev.filter((t) => t.id !== taskId));
     } catch (err: any) {
       const errorMessage = err.response?.data?.error || 'Failed to delete task';
@@ -129,7 +151,16 @@ export const useTasks = () => {
       );
 
       try {
-        await taskApi.toggleComplete(userId, taskId, completed);
+        // Convert string userId and taskId to number for API call, with safety check
+        const numericUserId = Number(userId);
+        const numericTaskId = Number(taskId);
+
+        // Check if conversion resulted in valid numbers
+        if (isNaN(numericUserId) || isNaN(numericTaskId)) {
+          throw new Error(`Invalid user ID or task ID: userId=${userId}, taskId=${taskId}`);
+        }
+
+        await taskApi.toggleComplete(numericUserId, numericTaskId, completed);
       } catch (err: any) {
         // Revert optimistic update
         setTasks((prev) =>

@@ -1,8 +1,10 @@
 'use client';
 
 import { Task } from '@/types';
-import { TaskCard } from './TaskCard';
-import { Button } from '@/components/common/Button';
+import { TaskListView } from './TaskListView';
+import { NeonButton } from '@/components/common/NeonButton';
+import { GlassContainer } from '@/components/common/GlassContainer';
+import { motion } from 'framer-motion';
 
 interface TaskListProps {
   tasks: Task[];
@@ -28,46 +30,51 @@ export function TaskList({
   if (isLoading) {
     return (
       <div className="flex items-center justify-center py-12">
-        <div className="animate-spin h-8 w-8 border-4 border-blue-500 border-t-transparent rounded-full" />
+        <div className="animate-spin h-4 w-4 border-2 border-[var(--color-neon-primary)] border-t-transparent rounded-full" />
       </div>
     );
   }
 
   return (
-    <div>
-      <div className="flex items-center justify-between mb-8">
-        <h1 className="text-3xl font-bold text-gray-900">My Tasks</h1>
-        {onNewTask && (
-          <Button onClick={onNewTask} className="flex items-center gap-2">
-            + New Task
-          </Button>
-        )}
-      </div>
-
-      {tasks.length === 0 ? (
-        <div className="text-center py-12 bg-gray-50 rounded-lg">
-          <p className="text-gray-600 mb-4">No tasks yet. Create your first task!</p>
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.3 }}
+    >
+      <GlassContainer variant="panel" className="p-6">
+        <div className="flex items-center justify-between mb-6">
+          <h1 className="text-2xl font-bold bg-gradient-neon bg-clip-text text-transparent">My Tasks</h1>
           {onNewTask && (
-            <Button onClick={onNewTask} variant="primary">
-              Create Task
-            </Button>
+            <NeonButton onClick={onNewTask} variant="primary">
+              + New Task
+            </NeonButton>
           )}
         </div>
-      ) : (
-        <div className="grid gap-4">
-          {tasks.map((task) => (
-            <TaskCard
-              key={task.id}
-              task={task}
-              onEdit={onEdit}
-              onDelete={onDelete}
-              onToggleComplete={onToggleComplete}
-              isTogglingComplete={isTogglingComplete}
-              isDeletingTaskId={isDeletingTaskId}
-            />
-          ))}
-        </div>
-      )}
-    </div>
+
+        {tasks.length === 0 ? (
+          <div className="text-center py-12">
+            <p className="text-[var(--color-light-text)]/70 mb-4">No tasks yet. Create your first task!</p>
+            {onNewTask && (
+              <NeonButton onClick={onNewTask} variant="primary">
+                Create Task
+              </NeonButton>
+            )}
+          </div>
+        ) : (
+          <TaskListView
+            tasks={tasks}
+            onTaskToggle={onToggleComplete ? (id) => onToggleComplete(id, !tasks.find(t => t.id === id)?.completed) : undefined}
+            onTaskClick={onEdit ? (id) => onEdit(tasks.find(t => t.id === id)!) : undefined}
+            onTaskDelete={onDelete}
+            loading={false}
+            emptyState={
+              <div className="text-center py-12">
+                <p className="text-[var(--color-light-text)]/70">No tasks found</p>
+              </div>
+            }
+          />
+        )}
+      </GlassContainer>
+    </motion.div>
   );
 }
